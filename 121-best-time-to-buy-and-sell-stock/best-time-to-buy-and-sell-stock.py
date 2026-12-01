@@ -1,37 +1,34 @@
 class Solution(object):
     def maxProfit(self, prices):
-        '''
+        #brute force
+        #find max profit and return
+        '''n = len(prices)
         max_profit = 0
-        for i in range(len(prices)):
-            for j in range(i+1, len(prices)):
-                profit = prices[j]- prices[i]
-                max_profit = max(max_profit, profit)
-        return max_profit
-        '''
-        """
-        left = 0
-        right = 1
+        for i in range(n):
+            for j in range(i+1, n):
+                diff = prices[j] - prices[i]
+                max_profit = max(max_profit, diff)
+        return max_profit'''
+
+        #two pointers
+        n = len(prices)
+        l = 0
+        r = 1
         max_profit = 0
-        while right < len(prices):
-            if prices[left] < prices[right]:
-                profit = prices[right]- prices[left]
-                if profit > max_profit:
-                    max_profit = profit
+        while r < n:
+            if prices[l] < prices[r]:
+                diff = prices[r] - prices[l]
+                max_profit = max(max_profit, diff)
             else:
-                left = right
-            right = right+1
-        return max_profit
-        """
-
-        min_price = prices[0]
-        max_profit = 0
-        for price in prices:
-            if price < min_price:
-                min_price = price
-            profit = price - min_price
-            if profit > max_profit:
-                max_profit = profit
+                l = r
+            r = r+1
         return max_profit
 
-        
+
+
+
+
+                
+                
        
+        
