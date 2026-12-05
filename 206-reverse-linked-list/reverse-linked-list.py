@@ -7,7 +7,7 @@ class Solution(object):
     def reverseList(self, head):
         #Brute force
         # take one empty list, and store the head in temp variable, then while temp != null, add data in empty list...then reverse that list and return head
-        """emplist = []
+        emplist = []
         temp = head
         while temp:
             emplist.append(temp.val)
@@ -19,18 +19,18 @@ class Solution(object):
             temp.val = emplist[i]
             i = i+1
             temp = temp.next
-        return head"""
+        return head
 
         # 3 pointers
         # save next node in nextnode and then reverse the currentnext 
-        prev = None
+        """prev = None
         curr = head
         while curr:
             nextnode = curr.next
             curr.next = prev
             prev = curr
             curr = nextnode
-        return prev
+        return prev"""
 
 
 
