@@ -25,6 +25,14 @@ class Solution(object):
         #if fast reaches end of the list then slow at the middle
         #return slow => middle of the list
 
+        slow = head
+        fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+        return slow
+
+
 
         
         
