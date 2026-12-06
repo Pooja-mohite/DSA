@@ -21,23 +21,17 @@ class Solution(object):
             curr= curr.next
         return False
 
-
-        """
-        nodeset = set()
-        currentnode = head
-        if currentnode < 0:
-            return False
-        while currentnode:
-            if currentnode in nodeset:
-                return True
-            else:
-                nodeset.add(currentnode)
-            currentnode = currentnode.next
-        return False"""
-
         # fast and slow pointer approach
         # starts from head, slow takes 1 step and fast takes 2 steps
         # check if slow and fast at same place, then cycle exists
+        slow = head
+        fast = head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow == fast:
+                return True
+        return False
        
 
 
