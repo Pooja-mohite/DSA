@@ -8,13 +8,11 @@ class MinStack(object):
     def push(self, value):
         """self.stack.append(value)"""
         self.stack.append(value)
-        if len(self.min_stack) == 0:
+        if not self.min_stack:
             self.min_stack.append(value)
         else:
-            if value < self.min_stack[-1]:
-                self.min_stack.append(value)
-            else:
-                self.min_stack.append(self.min_stack[-1])
+            curr_min = min(value, self.min_stack[-1])
+            self.min_stack.append(curr_min)
 
         
 
