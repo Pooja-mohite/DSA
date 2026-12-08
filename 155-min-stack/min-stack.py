@@ -1,60 +1,48 @@
 class MinStack(object):
-    
-    #  Brute Force
-    '''
 
     def __init__(self):
-        self.stack = []   
-
-    def push(self, val):
-        self.stack.append(val)
-       
-    def pop(self):
-        self.stack.pop()
-    
-    def top(self):
-        return self.stack[-1]
-    
-    def getMin(self):
-        minimum = self.stack[0]
-        for num in self.stack:
-            if num < minimum:
-                minimum = num
-        return minimum 
-        '''
-    def __init__(self):
+        """self.stack = []"""
         self.stack = []
-        self.minstack = []
-    def push(self, val):
-        self.stack.append(val)
-        if not self.minstack:
-            self.minstack.append(val)
+        self.min_stack = []
+
+    def push(self, value):
+        """self.stack.append(value)"""
+        self.stack.append(value)
+        if len(self.min_stack) == 0:
+            self.min_stack.append(value)
         else:
-            current_min = min(val, self.minstack[-1])
-            self.minstack.append(current_min)
-    def pop(self):
-        self.stack.pop()
-        self.minstack.pop()
-    
-    def top(self):
-        return self.stack[-1]
-    
-    def getMin(self):
-        return self.minstack[-1]
-
-
-
-
-
-
-
+            if value < self.min_stack[-1]:
+                self.min_stack.append(value)
+            else:
+                self.min_stack.append(self.min_stack[-1])
 
         
-       
+
+    def pop(self):
+        """self.stack.pop()"""
+        self.stack.pop()
+        self.min_stack.pop()
+        
+
+    def top(self):
+        """return self.stack[-1]"""
+        return self.stack[-1]
+        
+
+    def getMin(self):
+        """small = self.stack[0]
+        for num in self.stack:
+            if num < small:
+                small = num
+        return small"""
+
+        return self.min_stack[-1]
+        
+
 
 # Your MinStack object will be instantiated and called as such:
 # obj = MinStack()
-# obj.push(val)
+# obj.push(value)
 # obj.pop()
 # param_3 = obj.top()
 # param_4 = obj.getMin()
